@@ -398,6 +398,19 @@ func TestContentPolicyRealJourneys(t *testing.T) {
 	base := os.Getenv("MAESTRO_POLICY_PUBLIC_ROOT")
 	if base == "" {
 		base = physicalTempDir(t)
+		// Keep copied runtime directories read-only until the disposable
+		// test fixture is ready for TempDir removal.
+		t.Cleanup(func() {
+			err := filepath.WalkDir(base, func(path string, entry os.DirEntry, err error) error {
+				if err != nil || !entry.IsDir() {
+					return err
+				}
+				return os.Chmod(path, 0700)
+			})
+			if err != nil {
+				t.Errorf("restore disposable content fixture directories: %v", err)
+			}
+		})
 	} else if err := os.Mkdir(base, 0700); err != nil {
 		t.Fatal("public proof destination must be new", err)
 	}
