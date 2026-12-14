@@ -36,6 +36,9 @@ func TestInstalledPilotConversionJourneyBindsCurrentAndKeepsQuickPathsReadOnly(t
 	if !strings.Contains(r.Markdown, "sem autoridade de instalação") || !strings.Contains(r.Markdown, "não cria o documento no workspace") {
 		t.Fatal("report lost preparation/authority boundary")
 	}
+	if !strings.Contains(r.Markdown, "Jornada de conversão no cliente Claude") || strings.Contains(r.Markdown, "Conversão e leitura paginada reais continuam pendentes") {
+		t.Fatal("report must scope the conversion journey to the native client")
+	}
 }
 
 func TestInstalledPilotConversionUnavailableAndIdentityMismatchNeverBecomePassed(t *testing.T) {

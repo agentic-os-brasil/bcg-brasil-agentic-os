@@ -573,7 +573,9 @@ func finishPilotReport(r *pilotReport, output io.Writer) error {
 		fmt.Fprintf(&md, "Runtime experimental: versão `%s`, alvo `%s/%s`, expiração `%s`. Identidade do pack: `%s`. A conferência apenas verificou sua disponibilidade; a conversão real fica na jornada guiada com o DOCX sintético. A chave experimental não é assinatura organizacional nem atualização de produção.\n\n", r.Runtime.ClientVersion, r.Runtime.Target.OS, r.Runtime.Target.Arch, r.Runtime.ExpiresAt, r.Runtime.PackSHA256)
 	}
 	if r.Conversion != nil {
-		fmt.Fprintf(&md, "Jornada de conversão: `%s`. Expectativas do Current autenticado: manifest `%s`, pack `%s`; documento público `%s`, SHA256 `%s`. Metadados de diagnóstico e roteiro, sem autoridade de instalação ou prova de conversão. O verificador não cria o documento no workspace; somente a ação explícita de teste completo prepara uma cópia sem substituir arquivos. Conversão e leitura paginada reais continuam pendentes até o ensaio no cliente.\n\n", r.Conversion.State, r.Conversion.ManifestSHA256, r.Conversion.PackSHA256, r.Conversion.Source, r.Conversion.SourceSHA256)
+		fmt.Fprintf(&md, "Jornada de conversão no cliente Claude com estado `%s`. Expectativas do Current autenticado: manifest `%s`, pack `%s`; documento público `%s`, SHA256 `%s`. "+
+			"Metadados de diagnóstico e roteiro, sem autoridade de instalação. A jornada verifica conversão e leitura paginada em uma sessão nativa do Claude. "+
+			"A conferência somente leitura não cria o documento no workspace. A ação explícita de autoteste funcional prepara a cópia quando necessário e preserva os arquivos existentes.\n\n", r.Conversion.State, r.Conversion.ManifestSHA256, r.Conversion.PackSHA256, r.Conversion.Source, r.Conversion.SourceSHA256)
 	}
 	md.WriteString("| Verificação | Estado | Motivo | Próxima ação |\n| --- | --- | --- | --- |\n")
 	for _, check := range r.Checks {
